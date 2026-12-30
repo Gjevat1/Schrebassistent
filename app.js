@@ -15,19 +15,19 @@ const I18N={
  en:{subtitle:"Write, correct and translate sentences",occ:"Area",kind:"Type",received:"Message / post",mine:"My opinion (keywords)",tone:"Tone",edit:"Edit text",lang:"Translate to",result:"Result"}
 };
 let history=[];
-function remember(){history.push($("received").value);if(history.length>30)history.shift()}
-function setKinds(){$("kind").innerHTML=KINDS[$("occ").value].map(x=>`<option>${x}</option>`).join("")}
+function remember(){history.push($("com").value);if(history.length>30)history.shift()}
+function setKinds(){$("style").innerHTML=KINDS[$("occ").value].map(x=>`<option>${x}</option>`).join("")}
 $("occ").addEventListener("change",setKinds);setKinds();
 $("ui").addEventListener("change",()=>{
  const t=I18N[$("ui").value];$("subtitle").textContent=t.subtitle;$("occLabel").textContent=t.occ;
  $("kindLabel").textContent=t.kind;$("receivedTitle").textContent=t.received;$("mineTitle").textContent=t.mine;
  $("toneLabel").textContent=t.tone;$("editTitle").textContent=t.edit;$("langLabel").textContent=t.lang;$("resultTitle").textContent=t.result;
- document.documentElement.lang=$("ui").value;localStorage.setItem("satzhilfe-ui",$("ui").value);
+ document.documentElement.lang=$("ui").value;localStorage.setItem("schreibassistent-ui",$("ui").value);
 });
-const savedUi=localStorage.getItem("satzhilfe-ui");if(savedUi){$("ui").value=savedUi;$("ui").dispatchEvent(new Event("change"))}
-$("clearBtn").onclick=()=>{remember();$("received").value="";$("mine").value="";$("edit").value="";$("shotPreview").hidden=true};
-$("undoBtn").onclick=()=>{const v=history.pop();if(v!==undefined)$("received").value=v};
-$("pasteBtn").onclick=async()=>{try{remember();$("received").value=await navigator.clipboard.readText()}catch{alert("Einfügen bitte lange ins Feld drücken und „Einfügen“ wählen.")}};
+const savedUi=localStorage.getItem("schreibassistent-ui");if(savedUi){$("ui").value=savedUi;$("ui").dispatchEvent(new Event("change"))}
+$("clearBtn").onclick=()=>{remember();$("com").value="";$("mine").value="";$("text").value="";$("shotPreview").hidden=true};
+$("undoBtn").onclick=()=>{const v=history.pop();if(v!==undefined)$("com").value=v};
+$("pasteBtn").onclick=async()=>{try{remember();$("com").value=await navigator.clipboard.readText()}catch{alert("Einfügen bitte lange ins Feld drücken und „Einfügen“ wählen.")}};
 $("shot").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;$("shotPreview").src=URL.createObjectURL(f);$("shotPreview").hidden=false});
 function clean(s){return s.trim().replace(/\s+/g," ").replace(/\s+([,.!?;:])/g,"$1")}
 function sentence(s){s=clean(s);if(!s)return"";s=s[0].toUpperCase()+s.slice(1);if(!/[.!?]$/.test(s))s+=".";return s}
@@ -37,15 +37,21 @@ function show(list){
  [...$("results").querySelectorAll("[data-copy]")].forEach(b=>b.onclick=()=>navigator.clipboard.writeText(list[+b.dataset.copy]));
 }
 function prompt(task){
- return `Du bist Satzhilfe. Bereich: ${$("occ").value}. Art: ${$("kind").value}. Regel: ${OCC[$("occ").value]}\nTon: ${$("tone").value}.\nNachricht/Beitrag:\n${$("received").value||"-"}\nMeine Meinung/Stichworte:\n${$("mine").value||"-"}\nText:\n${$("edit").value||"-"}\nAufgabe: ${task}\nGib genau 3 Varianten aus, getrennt durch ---. Keine Erklärung.`;
+ return `Du bist Schreibassistent. Bereich: ${$("occ").value}. Art: ${$("style").value}. Regel: ${OCC[$("occ").value]}\nTon: ${$("tone").value}.\nNachricht/Beitrag:\n${$("com").value||"-"}\nMeine Meinung/Stichworte:\n${$("mine").value||"-"}\nText:\n${$("text").value||"-"}\nAufgabe: ${task}\nGib genau 3 Varianten aus, getrennt durch ---. Keine Erklärung.`;
+}
+async function gemini(parts){
+ const key=localStorage.getItem("schreibassistent-gemini-key");
+ if(!key)return null;
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),
+ {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts}]})});
+ if(!r.ok)throw new Error("Gemini-Anfrage fehlgeschlagen ("+r.status+")");
+ const d=await r.json();
+ return d.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join("")||"";
 }
 async function askAI(task){
- const key=localStorage.getItem("satzhilfe-key");
- if(!key)return null;
- const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
- body:JSON.stringify({model:"gpt-4o-mini",messages:[{role:"user",content:prompt(task)}],temperature:.7})});
- if(!r.ok)throw new Error("KI-Anfrage fehlgeschlagen ("+r.status+")");
- const d=await r.json();return d.choices[0].message.content.split(/\n---\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+ const out=await gemini([{text:prompt(task)}]);
+ if(out===null)return null;
+ return out.split(/\n---\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);
 }
 async function run(task,fallback){
  $("results").innerHTML="<p class='hint'>Bitte kurz warten …</p>";
@@ -64,20 +70,87 @@ function localAnswers(auto=false){
 }
 $("answersBtn").onclick=()=>run("Schreibe 3 passende Antworten und verwende meine Meinung/Stichworte.",()=>localAnswers(false));
 $("autoans").onclick=()=>run("Denke dir selbst 3 passende Antworten auf die Nachricht/den Beitrag aus.",()=>localAnswers(true));
-$("correctBtn").onclick=()=>run("Korrigiere Rechtschreibung und Grammatik, behalte die Bedeutung. 3 Varianten.",()=>[sentence($("edit").value||$("received").value)]);
+$("correctBtn").onclick=()=>run("Korrigiere Rechtschreibung und Grammatik, behalte die Bedeutung. 3 Varianten.",()=>[sentence($("text").value||$("com").value)]);
 $("rewriteBtn").onclick=()=>run("Schreibe den Text in 3 besseren Varianten um, gleiche Bedeutung.",()=>{
- const s=sentence($("edit").value||$("received").value);return[s,"Kurz gesagt: "+s,"Ich möchte dir Folgendes sagen: "+s]});
+ const s=sentence($("text").value||$("com").value);return[s,"Kurz gesagt: "+s,"Ich möchte dir Folgendes sagen: "+s]});
 $("translateBtn").onclick=async()=>{
  const task=`Übersetze den Text vollständig nach ${$("lang").value}. 3 Varianten: normal, höflich, kurz.`;
- const key=localStorage.getItem("satzhilfe-key");
+ const key=localStorage.getItem("schreibassistent-gemini-key");
  if(key)return run(task,()=>[]);
  await navigator.clipboard.writeText(prompt(task));
- show([`Für die Übersetzung nach ${$("lang").value} wurde der fertige KI-Prompt kopiert. Füge ihn in ChatGPT oder Claude ein. Mit eigenem KI-Schlüssel übersetzt Satzhilfe direkt hier.`]);
+ show([`Für die Übersetzung nach ${$("lang").value} wurde der fertige KI-Prompt kopiert. Füge ihn in ChatGPT oder Claude ein. Mit eigenem KI-Schlüssel übersetzt Schreibassistent direkt hier.`]);
 };
 $("copyAllBtn").onclick=()=>navigator.clipboard.writeText($("results").innerText);
-$("saveKeyBtn").onclick=()=>{const k=$("apiKey").value.trim();if(k)localStorage.setItem("satzhilfe-key",k);$("apiKey").value="";alert(k?"KI-Schlüssel auf diesem Gerät gespeichert.":"Kein Schlüssel eingegeben.")};
 $("promptBtn").onclick=async()=>{await navigator.clipboard.writeText(prompt("Schreibe 3 passende Antworten."));alert("KI-Prompt kopiert.")};
 let installPrompt=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
 $("installBtn").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+
+// Icons: Diktieren, Datei, Screenshot, Idee, Übersetzen
+$("micBtn").onclick=()=>{
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){alert("Diktieren wird von diesem Browser nicht unterstützt.");return}
+ const rec=new Rec();rec.lang=$("ui").value==="hr"?"hr-HR":$("ui").value==="en"?"en-US":"de-AT";
+ rec.onresult=e=>{remember();$("com").value+=(($("com").value?" ":"")+e.results[0][0].transcript)};
+ rec.start();
+};
+$("docBtn").onclick=()=>$("docFile").click();
+$("docFile").addEventListener("change",async e=>{const f=e.target.files[0];if(f){remember();$("com").value=await f.text()}});
+$("shotBtn").onclick=()=>$("shot").click();
+$("ideaBtn").onclick=()=>$("autoans").click();
+$("translateIconBtn").onclick=()=>$("translateBtn").click();
+$("shot").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(!localStorage.getItem("schreibassistent-gemini-key")){alert("Bitte zuerst unten deinen Gemini-API-Schlüssel speichern, damit Gemini den Screenshot lesen kann.");return}
+ $("results").innerHTML="<p class='hint'>Gemini liest den Screenshot …</p>";
+ try{
+  const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
+  const out=await gemini([{text:"Lies den gesamten Text aus diesem Screenshot (z. B. Facebook-Beitrag oder Nachricht) genau aus. Gib nur den Text aus, keine Erklärung."},
+   {inline_data:{mime_type:f.type||"image/jpeg",data}}]);
+  remember();$("com").value=out.trim();
+  $("results").innerHTML="<p class='hint'>Text aus Screenshot übernommen. Jetzt „Antworten“ oder „KI antwortet selbst“ drücken.</p>";
+ }catch(err){$("results").innerHTML="<p class='hint'>Screenshot konnte nicht gelesen werden: "+err.message+"</p>"}
+});
+// Admin-Bereich: standardmäßig ausgeblendet, nur nach Passwort sichtbar
+async function hashPw(pw){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function refreshAdmin(){
+ const hasPw=!!localStorage.getItem("schreibassistent-pw");
+ $("pwSetup").hidden=hasPw;
+ $("pwLogin").hidden=!hasPw||!$("adminContent").hidden;
+}
+$("adminBtn").onclick=()=>{
+ const box=$("adminBox");
+ if(!box.hidden){box.hidden=true;$("adminContent").hidden=true;return} // erneuter Klick auf 🔑 blendet aus
+ box.hidden=false;refreshAdmin();box.scrollIntoView({behavior:"smooth"});
+};
+$("savePwBtn").onclick=async()=>{
+ const p1=$("pw1").value,p2=$("pw2").value;
+ if(!p1){alert("Bitte Passwort eingeben.");return}
+ if(p1!==p2){alert("Passwörter stimmen nicht überein.");return}
+ localStorage.setItem("schreibassistent-pw",await hashPw(p1));
+ $("pw1").value="";$("pw2").value="";
+ $("adminContent").hidden=false;refreshAdmin();loadKey();
+ alert("Passwort gespeichert. Admin-Bereich ist offen.");
+};
+$("openAdminBtn").onclick=async()=>{
+ if(await hashPw($("pw").value)===localStorage.getItem("schreibassistent-pw")){
+  $("pw").value="";$("adminContent").hidden=false;refreshAdmin();loadKey();
+ }else alert("Falsches Passwort.");
+};
+function loadKey(){
+ const k=localStorage.getItem("schreibassistent-gemini-key")||"";
+ $("apiKey").value=k;
+ $("keyStatus").textContent=k?"✅ Gemini-API-Schlüssel ist gespeichert (versteckt angezeigt).":"Noch kein Gemini-API-Schlüssel gespeichert.";
+}
+$("saveKeyBtn").onclick=()=>{
+ const k=$("apiKey").value.trim();
+ if(!k){alert("Bitte Gemini-API-Schlüssel eingeben (AIza…).");return}
+ localStorage.setItem("schreibassistent-gemini-key",k);
+ // sicher prüfen, dass er wirklich gespeichert ist; Feld NICHT leeren
+ if(localStorage.getItem("schreibassistent-gemini-key")===k){
+  $("apiKey").value=k;
+  $("keyStatus").textContent="✅ Gemini-API-Schlüssel sicher gespeichert.";
+  alert("Gemini-API-Schlüssel gespeichert.");
+ }else alert("Speichern fehlgeschlagen. Bitte noch einmal versuchen.");
+};
