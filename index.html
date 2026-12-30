@@ -13,7 +13,14 @@
   <img src="logo.svg" alt="" width="44" height="44">
   <div class="grow"><h1>Schreibassistent</h1><p id="subtitle">Sätze schreiben, korrigieren, übersetzen</p></div>
   <select id="ui" aria-label="App-Sprache" title="App-Sprache">
-    <option value="de">DE</option><option value="hr">HR</option><option value="en">EN</option>
+    <option value="de">DE</option>
+    <option value="sq">SQ (AL)</option>
+    <option value="hr">HR</option>
+    <option value="bs">BS</option>
+    <option value="sr">SR</option>
+    <option value="en">EN</option>
+    <option value="tr">TR</option>
+    <option value="it">IT</option>
   </select>
 </header>
 <main>
@@ -57,11 +64,24 @@
     </div>
     <label id="langLabel" for="lang">Übersetzen nach</label>
     <select id="lang">
-      <option>Deutsch</option><option>Kroatisch</option><option>Englisch</option><option>Albanisch</option>
-      <option>Bosnisch</option><option>Serbisch</option><option>Türkisch</option><option>Italienisch</option>
-      <option>Spanisch</option><option>Französisch</option><option>Polnisch</option><option>Rumänisch</option>
-      <option>Ungarisch</option><option>Slowenisch</option><option>Tschechisch</option><option>Ukrainisch</option>
-      <option>Russisch</option><option>Arabisch</option>
+      <option>Albanisch</option>
+      <option>Deutsch</option>
+      <option>Kroatisch</option>
+      <option>Englisch</option>
+      <option>Bosnisch</option>
+      <option>Serbisch</option>
+      <option>Türkisch</option>
+      <option>Italienisch</option>
+      <option>Spanisch</option>
+      <option>Französisch</option>
+      <option>Polnisch</option>
+      <option>Rumänisch</option>
+      <option>Ungarisch</option>
+      <option>Slowenisch</option>
+      <option>Tschechisch</option>
+      <option>Ukrainisch</option>
+      <option>Russisch</option>
+      <option>Arabisch</option>
     </select>
     <button type="button" id="translateBtn">🌐 Übersetzen</button>
   </section>
@@ -74,12 +94,19 @@
   <details class="card">
     <summary>⚙️ KI-Schlüssel (optional)</summary>
     <p class="hint">Ohne Schlüssel erstellt Schreibassistent fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel antwortet die KI direkt in der App. Der Schlüssel bleibt nur auf diesem Gerät.</p>
-    <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="off">
-    <button type="button" id="saveKeyBtn">Schlüssel speichern</button>
+    <p class="hint" id="keyStatus">⚠️ Kein Schlüssel gespeichert</p>
+    <div class="keyRow">
+      <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="new-password">
+      <button type="button" id="toggleKeyBtn">👁 Anzeigen</button>
+    </div>
+    <div class="grid">
+      <button type="button" id="saveKeyBtn" class="primary">💾 Speichern</button>
+      <button type="button" id="deleteKeyBtn">🗑️ Löschen</button>
+    </div>
     <button type="button" id="promptBtn">KI-Prompt kopieren</button>
   </details>
   <button type="button" id="installBtn" class="accent" hidden>📲 Schreibassistent installieren</button>
 </main>
-<footer>Schreibassistent · Version v002</footer>
+<footer>Schreibassistent · Version v003</footer>
 <script src="app.js"></script>
 </body></html>

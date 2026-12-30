@@ -1,4 +1,4 @@
-const CACHE = "schreibassistent-v002";
+const CACHE = "schreibassistent-v003";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./logo.svg"];
 
 self.addEventListener("install", (e) => {

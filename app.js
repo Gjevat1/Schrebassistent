@@ -22,8 +22,24 @@ const I18N = {
     copyOne: "📋 Diese Variante kopieren", copied: "✅ Kopiert",
     copyFail: "Kopieren nicht möglich – bitte Text manuell markieren.",
     pasteFail: "Einfügen bitte lange ins Feld drücken und „Einfügen“ wählen.",
-    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel auf diesem Gerät gespeichert.",
+    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel gespeichert.",
+    keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
+    showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
     promptCopied: "KI-Prompt kopiert.", variant: "Variante"
+  },
+  sq: {
+    subtitle: "Shkruaj, korrigjo dhe përkthe fjali",
+    occ: "Fusha", kind: "Lloji", received: "Mesazhi / postimi",
+    mine: "Mendimi im (fjalë kyçe)", tone: "Toni", edit: "Redakto tekstin",
+    lang: "Përkthe në", result: "Rezultati",
+    wait: "Ju lutem prisni pak …", empty: "Këtu do të shfaqen 3 variantet tuaja.",
+    copyOne: "📋 Kopjo këtë variant", copied: "✅ U kopjua",
+    copyFail: "Kopjimi nuk është i mundur – zgjidhni tekstin manualisht.",
+    pasteFail: "Për ngjitje mbani shtypur fushën dhe zgjidhni „Ngjit“.",
+    noKeySaved: "Nuk është futur asnjë çelës.", keySaved: "Çelësi AI u ruajt.",
+    keyCleared: "Çelësi AI u fshi.", keyStatusOn: "Çelësi është i ruajtur", keyStatusOff: "Asnjë çelës i ruajtur",
+    showKey: "👁 Shfaq", hideKey: "🙈 Fshih",
+    promptCopied: "Kërkesa AI u kopjua.", variant: "Varianti"
   },
   hr: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -34,7 +50,37 @@ const I18N = {
     copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
     copyFail: "Kopiranje nije uspjelo – označite tekst ručno.",
     pasteFail: "Za lijepljenje držite pritisnuto u polju i odaberite „Zalijepi“.",
-    noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je spremljen na ovom uređaju.",
+    noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je spremljen.",
+    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je spremljen", keyStatusOff: "Nema spremljenog ključa",
+    showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
+    promptCopied: "AI upit je kopiran.", variant: "Varijanta"
+  },
+  bs: {
+    subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
+    occ: "Područje", kind: "Vrsta", received: "Poruka / objava",
+    mine: "Moje mišljenje (ključne riječi)", tone: "Ton", edit: "Uredi tekst",
+    lang: "Prevedi na", result: "Rezultat",
+    wait: "Molimo sačekajte …", empty: "Ovdje će se prikazati vaše 3 varijante.",
+    copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
+    copyFail: "Kopiranje nije uspjelo – označite tekst ručno.",
+    pasteFail: "Za lijepljenje držite pritisnuto polje i odaberite „Zalijepi“.",
+    noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je sačuvan.",
+    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
+    showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
+    promptCopied: "AI upit je kopiran.", variant: "Varijanta"
+  },
+  sr: {
+    subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
+    occ: "Oblast", kind: "Vrsta", received: "Poruka / objava",
+    mine: "Moje mišljenje (ključne reči)", tone: "Ton", edit: "Uredi tekst",
+    lang: "Prevedi na", result: "Rezultat",
+    wait: "Molimo sačekajte …", empty: "Ovde će se prikazati vaše 3 varijante.",
+    copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
+    copyFail: "Kopiranje nije uspelo – označite tekst ručno.",
+    pasteFail: "Za lepljenje držite pritisnuto polje i izaberite „Nalepi“.",
+    noKeySaved: "Ključ nije unet.", keySaved: "AI ključ je sačuvan.",
+    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
+    showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
     promptCopied: "AI upit je kopiran.", variant: "Varijanta"
   },
   en: {
@@ -46,8 +92,38 @@ const I18N = {
     copyOne: "📋 Copy this variant", copied: "✅ Copied",
     copyFail: "Could not copy – please select the text manually.",
     pasteFail: "Long-press the field and choose “Paste”.",
-    noKeySaved: "No key entered.", keySaved: "AI key saved on this device.",
+    noKeySaved: "No key entered.", keySaved: "AI key saved.",
+    keyCleared: "AI key removed.", keyStatusOn: "Key saved", keyStatusOff: "No key saved",
+    showKey: "👁 Show", hideKey: "🙈 Hide",
     promptCopied: "AI prompt copied.", variant: "Variant"
+  },
+  tr: {
+    subtitle: "Cümle yaz, düzelt ve çevir",
+    occ: "Alan", kind: "Tür", received: "Mesaj / gönderi",
+    mine: "Fikrim (anahtar kelimeler)", tone: "Ton", edit: "Metni düzenle",
+    lang: "Şuraya çevir", result: "Sonuç",
+    wait: "Lütfen biraz bekleyin …", empty: "3 seçeneğiniz burada görünecek.",
+    copyOne: "📋 Bu seçeneği kopyala", copied: "✅ Kopyalandı",
+    copyFail: "Kopyalanamadı – metni elle seçin.",
+    pasteFail: "Yapıştırmak için alana uzun basıp „Yapıştır“ı seçin.",
+    noKeySaved: "Anahtar girilmedi.", keySaved: "AI anahtarı kaydedildi.",
+    keyCleared: "AI anahtarı silindi.", keyStatusOn: "Anahtar kayıtlı", keyStatusOff: "Kayıtlı anahtar yok",
+    showKey: "👁 Göster", hideKey: "🙈 Gizle",
+    promptCopied: "AI komutu kopyalandı.", variant: "Seçenek"
+  },
+  it: {
+    subtitle: "Scrivi, correggi e traduci frasi",
+    occ: "Area", kind: "Tipo", received: "Messaggio / post",
+    mine: "La mia opinione (parole chiave)", tone: "Tono", edit: "Modifica testo",
+    lang: "Traduci in", result: "Risultato",
+    wait: "Attendere un momento …", empty: "Qui appariranno le tue 3 varianti.",
+    copyOne: "📋 Copia questa variante", copied: "✅ Copiato",
+    copyFail: "Impossibile copiare – seleziona il testo manualmente.",
+    pasteFail: "Tieni premuto il campo e scegli “Incolla”.",
+    noKeySaved: "Nessuna chiave inserita.", keySaved: "Chiave AI salvata.",
+    keyCleared: "Chiave AI rimossa.", keyStatusOn: "Chiave salvata", keyStatusOff: "Nessuna chiave salvata",
+    showKey: "👁 Mostra", hideKey: "🙈 Nascondi",
+    promptCopied: "Prompt AI copiato.", variant: "Variante"
   }
 };
 
@@ -86,6 +162,20 @@ function setKinds() {
   if (list.includes(prev)) $("kind").value = prev;
 }
 
+function updateKeyUI() {
+  const tr = t();
+  const saved = localStorage.getItem("schreibassistent-key") || "";
+  if ($("apiKey") && document.activeElement !== $("apiKey")) {
+    $("apiKey").value = saved;
+  }
+  if ($("keyStatus")) {
+    $("keyStatus").textContent = saved ? `✅ ${tr.keyStatusOn}` : `⚠️ ${tr.keyStatusOff}`;
+  }
+  if ($("toggleKeyBtn")) {
+    $("toggleKeyBtn").textContent = $("apiKey").type === "password" ? tr.showKey : tr.hideKey;
+  }
+}
+
 function applyUiLang() {
   const tr = t();
   $("subtitle").textContent = tr.subtitle;
@@ -99,6 +189,7 @@ function applyUiLang() {
   $("resultTitle").textContent = tr.result;
   document.documentElement.lang = currentLang();
   localStorage.setItem("schreibassistent-ui", currentLang());
+  updateKeyUI();
   if (lastVariants.length) renderVariants(lastVariants);
   else $("results").innerHTML = `<p class="hint">${tr.empty}</p>`;
 }
@@ -280,6 +371,7 @@ $("ui").addEventListener("change", applyUiLang);
 const savedUi = localStorage.getItem("schreibassistent-ui");
 if (savedUi && I18N[savedUi]) $("ui").value = savedUi;
 applyUiLang();
+updateKeyUI();
 
 $("clearBtn").onclick = () => {
   snapshotInputs();
@@ -354,11 +446,30 @@ $("copyAllBtn").onclick = () => {
   if (texts) copyText(texts, $("copyAllBtn"));
 };
 
+$("toggleKeyBtn").onclick = () => {
+  const inp = $("apiKey");
+  inp.type = inp.type === "password" ? "text" : "password";
+  updateKeyUI();
+};
+
 $("saveKeyBtn").onclick = () => {
   const k = $("apiKey").value.trim();
-  if (k) localStorage.setItem("schreibassistent-key", k);
+  if (!k) {
+    alert(t().noKeySaved);
+    return;
+  }
+  localStorage.setItem("schreibassistent-key", k);
+  $("apiKey").type = "password";
+  updateKeyUI();
+  alert(t().keySaved);
+};
+
+$("deleteKeyBtn").onclick = () => {
+  localStorage.removeItem("schreibassistent-key");
   $("apiKey").value = "";
-  alert(k ? t().keySaved : t().noKeySaved);
+  $("apiKey").type = "password";
+  updateKeyUI();
+  alert(t().keyCleared);
 };
 
 $("promptBtn").onclick = async () => {
