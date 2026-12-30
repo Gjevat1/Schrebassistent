@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header>
-  <img src="logo.svg" alt="" width="44" height="44">
+  <img src="logo.svg" alt="" width="40" height="40">
   <div class="grow"><h1>Schreibassistent</h1><p id="subtitle">Sätze schreiben, korrigieren, übersetzen</p></div>
   <select id="ui" aria-label="App-Sprache" title="App-Sprache">
     <option value="de">DE</option>
-    <option value="sq">SQ (AL)</option>
+    <option value="sq">SQ</option>
     <option value="hr">HR</option>
     <option value="bs">BS</option>
     <option value="sr">SR</option>
@@ -92,21 +92,29 @@
   </section>
 
   <details class="card">
-    <summary>⚙️ KI-Schlüssel (optional)</summary>
-    <p class="hint">Ohne Schlüssel erstellt Schreibassistent fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel antwortet die KI direkt in der App. Der Schlüssel bleibt nur auf diesem Gerät.</p>
-    <p class="hint" id="keyStatus">⚠️ Kein Schlüssel gespeichert</p>
-    <div class="keyRow">
-      <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="new-password">
-      <button type="button" id="toggleKeyBtn">👁 Anzeigen</button>
+    <summary>⚙️ KI-Schlüssel (Admin)</summary>
+    <div id="adminLockBox" class="stack">
+      <p class="hint" id="adminHint">🔒 Bereich ist geschützt. Bitte Admin-Passwort eingeben.</p>
+      <input id="adminPass" type="password" placeholder="Admin-Passwort" autocomplete="current-password">
+      <button type="button" id="adminUnlockBtn" class="primary">🔓 Entsperren</button>
     </div>
-    <div class="grid">
-      <button type="button" id="saveKeyBtn" class="primary">💾 Speichern</button>
-      <button type="button" id="deleteKeyBtn">🗑️ Löschen</button>
+    <div id="adminPanel" class="stack" hidden>
+      <p class="hint">Ohne Schlüssel erstellt Schreibassistent fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel (sk-…) antwortet die KI direkt in der App.</p>
+      <p class="hint" id="keyStatus">⚠️ Kein Schlüssel gespeichert</p>
+      <div class="keyRow">
+        <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="new-password">
+        <button type="button" id="toggleKeyBtn">👁 Anzeigen</button>
+      </div>
+      <div class="grid">
+        <button type="button" id="saveKeyBtn" class="primary">💾 Speichern</button>
+        <button type="button" id="deleteKeyBtn">🗑️ Löschen</button>
+      </div>
+      <button type="button" id="promptBtn">KI-Prompt kopieren</button>
+      <button type="button" id="adminLockBtn">🔒 Sperren</button>
     </div>
-    <button type="button" id="promptBtn">KI-Prompt kopieren</button>
   </details>
   <button type="button" id="installBtn" class="accent" hidden>📲 Schreibassistent installieren</button>
 </main>
-<footer>Schreibassistent · Version v003</footer>
+<footer>Schreibassistent · Version v004</footer>
 <script src="app.js"></script>
 </body></html>

@@ -25,7 +25,8 @@ const I18N = {
     noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel gespeichert.",
     keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
     showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
-    promptCopied: "KI-Prompt kopiert.", variant: "Variante"
+    promptCopied: "KI-Prompt kopiert.", variant: "Variante",
+    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key beginnt mit „sk-“. (Erkannter Schlüssel beginnt nicht mit sk-.)"
   },
   sq: {
     subtitle: "Shkruaj, korrigjo dhe përkthe fjali",
@@ -39,7 +40,8 @@ const I18N = {
     noKeySaved: "Nuk është futur asnjë çelës.", keySaved: "Çelësi AI u ruajt.",
     keyCleared: "Çelësi AI u fshi.", keyStatusOn: "Çelësi është i ruajtur", keyStatusOff: "Asnjë çelës i ruajtur",
     showKey: "👁 Shfaq", hideKey: "🙈 Fshih",
-    promptCopied: "Kërkesa AI u kopjua.", variant: "Varianti"
+    promptCopied: "Kërkesa AI u kopjua.", variant: "Varianti",
+    invalidKey: "Çelës i pavlefshëm i OpenAI. Një çelës OpenAI fillon me „sk-“."
   },
   hr: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -53,7 +55,8 @@ const I18N = {
     noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je spremljen.",
     keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je spremljen", keyStatusOff: "Nema spremljenog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
-    promptCopied: "AI upit je kopiran.", variant: "Varijanta"
+    promptCopied: "AI upit je kopiran.", variant: "Varijanta",
+    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
   },
   bs: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -67,7 +70,8 @@ const I18N = {
     noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je sačuvan.",
     keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
-    promptCopied: "AI upit je kopiran.", variant: "Varijanta"
+    promptCopied: "AI upit je kopiran.", variant: "Varijanta",
+    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
   },
   sr: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -81,7 +85,8 @@ const I18N = {
     noKeySaved: "Ključ nije unet.", keySaved: "AI ključ je sačuvan.",
     keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
-    promptCopied: "AI upit je kopiran.", variant: "Varijanta"
+    promptCopied: "AI upit je kopiran.", variant: "Varijanta",
+    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
   },
   en: {
     subtitle: "Write, correct and translate sentences",
@@ -95,7 +100,8 @@ const I18N = {
     noKeySaved: "No key entered.", keySaved: "AI key saved.",
     keyCleared: "AI key removed.", keyStatusOn: "Key saved", keyStatusOff: "No key saved",
     showKey: "👁 Show", hideKey: "🙈 Hide",
-    promptCopied: "AI prompt copied.", variant: "Variant"
+    promptCopied: "AI prompt copied.", variant: "Variant",
+    invalidKey: "Invalid OpenAI key. An OpenAI key starts with “sk-”."
   },
   tr: {
     subtitle: "Cümle yaz, düzelt ve çevir",
@@ -109,7 +115,8 @@ const I18N = {
     noKeySaved: "Anahtar girilmedi.", keySaved: "AI anahtarı kaydedildi.",
     keyCleared: "AI anahtarı silindi.", keyStatusOn: "Anahtar kayıtlı", keyStatusOff: "Kayıtlı anahtar yok",
     showKey: "👁 Göster", hideKey: "🙈 Gizle",
-    promptCopied: "AI komutu kopyalandı.", variant: "Seçenek"
+    promptCopied: "AI komutu kopyalandı.", variant: "Seçenek",
+    invalidKey: "Geçersiz OpenAI anahtarı. Anahtar “sk-” ile başlamalıdır."
   },
   it: {
     subtitle: "Scrivi, correggi e traduci frasi",
@@ -123,7 +130,8 @@ const I18N = {
     noKeySaved: "Nessuna chiave inserita.", keySaved: "Chiave AI salvata.",
     keyCleared: "Chiave AI rimossa.", keyStatusOn: "Chiave salvata", keyStatusOff: "Nessuna chiave salvata",
     showKey: "👁 Mostra", hideKey: "🙈 Nascondi",
-    promptCopied: "Prompt AI copiato.", variant: "Variante"
+    promptCopied: "Prompt AI copiato.", variant: "Variante",
+    invalidKey: "Chiave OpenAI non valida. Una chiave OpenAI inizia con “sk-”."
   }
 };
 
@@ -132,12 +140,28 @@ let activeController = null;
 let lastVariants = [];
 let objectUrl = null;
 let installPrompt = null;
+let adminUnlocked = false;
 
 function currentLang() {
   return I18N[$("ui").value] ? $("ui").value : "de";
 }
 function t() {
   return I18N[currentLang()];
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function updateAdminUI() {
+  const hasPass = !!localStorage.getItem("schreibassistent-admin-hash");
+  $("adminLockBox").hidden = adminUnlocked;
+  $("adminPanel").hidden = !adminUnlocked;
+  $("adminHint").textContent = hasPass
+    ? "🔒 Bereich ist geschützt. Bitte Admin-Passwort eingeben."
+    : "🔐 Erstmalig Admin-Passwort festlegen, um den KI-Schlüssel zu schützen.";
+  $("adminUnlockBtn").textContent = hasPass ? "🔓 Entsperren" : "💾 Admin-Passwort setzen & öffnen";
 }
 
 function snapshotInputs() {
@@ -169,7 +193,13 @@ function updateKeyUI() {
     $("apiKey").value = saved;
   }
   if ($("keyStatus")) {
-    $("keyStatus").textContent = saved ? `✅ ${tr.keyStatusOn}` : `⚠️ ${tr.keyStatusOff}`;
+    if (!saved) {
+      $("keyStatus").textContent = `⚠️ ${tr.keyStatusOff}`;
+    } else if (!saved.startsWith("sk-")) {
+      $("keyStatus").textContent = `❌ ${tr.invalidKey}`;
+    } else {
+      $("keyStatus").textContent = `✅ ${tr.keyStatusOn}`;
+    }
   }
   if ($("toggleKeyBtn")) {
     $("toggleKeyBtn").textContent = $("apiKey").type === "password" ? tr.showKey : tr.hideKey;
@@ -190,6 +220,7 @@ function applyUiLang() {
   document.documentElement.lang = currentLang();
   localStorage.setItem("schreibassistent-ui", currentLang());
   updateKeyUI();
+  updateAdminUI();
   if (lastVariants.length) renderVariants(lastVariants);
   else $("results").innerHTML = `<p class="hint">${tr.empty}</p>`;
 }
@@ -287,8 +318,11 @@ function setBusy(busy) {
 }
 
 async function askAI(task, signal) {
-  const key = localStorage.getItem("schreibassistent-key");
+  const key = (localStorage.getItem("schreibassistent-key") || "").trim();
   if (!key) return null;
+  if (!key.startsWith("sk-")) {
+    throw new Error(t().invalidKey);
+  }
 
   const userContent = [{ type: "text", text: buildPrompt(task) }];
   const shotFile = $("shot").files?.[0];
@@ -313,7 +347,7 @@ async function askAI(task, signal) {
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    throw new Error(`KI-Anfrage fehlgeschlagen (${res.status})${errText ? ": " + errText.slice(0, 120) : ""}`);
+    throw new Error(`KI-Anfrage fehlgeschlagen (${res.status})${errText ? ": " + errText.slice(0, 140) : ""}`);
   }
 
   const data = await res.json();
@@ -372,6 +406,7 @@ const savedUi = localStorage.getItem("schreibassistent-ui");
 if (savedUi && I18N[savedUi]) $("ui").value = savedUi;
 applyUiLang();
 updateKeyUI();
+updateAdminUI();
 
 $("clearBtn").onclick = () => {
   snapshotInputs();
@@ -432,7 +467,7 @@ $("rewriteBtn").onclick = () =>
 $("translateBtn").onclick = async () => {
   const targetLang = $("lang").value;
   const task = `Übersetze den Text vollständig nach ${targetLang}. 3 Varianten: normal, höflich, kurz.`;
-  const key = localStorage.getItem("schreibassistent-key");
+  const key = (localStorage.getItem("schreibassistent-key") || "").trim();
   if (key) return run(task, () => []);
   const p = buildPrompt(task);
   await copyText(p);
@@ -446,6 +481,39 @@ $("copyAllBtn").onclick = () => {
   if (texts) copyText(texts, $("copyAllBtn"));
 };
 
+$("adminUnlockBtn").onclick = async () => {
+  const pw = $("adminPass").value;
+  if (!pw || pw.length < 4) {
+    alert("Bitte ein Admin-Passwort mit mindestens 4 Zeichen eingeben.");
+    return;
+  }
+  const h = await sha256(pw);
+  const stored = localStorage.getItem("schreibassistent-admin-hash");
+  if (!stored) {
+    localStorage.setItem("schreibassistent-admin-hash", h);
+    adminUnlocked = true;
+    $("adminPass").value = "";
+    updateAdminUI();
+    updateKeyUI();
+    alert("Admin-Passwort wurde gesetzt.");
+    return;
+  }
+  if (h === stored) {
+    adminUnlocked = true;
+    $("adminPass").value = "";
+    updateAdminUI();
+    updateKeyUI();
+  } else {
+    alert("Falsches Admin-Passwort.");
+  }
+};
+
+$("adminLockBtn").onclick = () => {
+  adminUnlocked = false;
+  $("apiKey").type = "password";
+  updateAdminUI();
+};
+
 $("toggleKeyBtn").onclick = () => {
   const inp = $("apiKey");
   inp.type = inp.type === "password" ? "text" : "password";
@@ -457,6 +525,9 @@ $("saveKeyBtn").onclick = () => {
   if (!k) {
     alert(t().noKeySaved);
     return;
+  }
+  if (!k.startsWith("sk-")) {
+    alert(t().invalidKey);
   }
   localStorage.setItem("schreibassistent-key", k);
   $("apiKey").type = "password";
