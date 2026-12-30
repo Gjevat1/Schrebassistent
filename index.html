@@ -45,7 +45,7 @@
       <input id="shot" type="file" accept="image/*" hidden>
     </label>
     <img id="shotPreview" alt="Screenshot-Vorschau" hidden>
-    <p class="hint" id="shotHint">Screenshot wird als Vorschau gezeigt. Text daraus bitte oben einfügen oder mit KI-Schlüssel auswerten lassen.</p>
+    <p class="hint" id="shotHint">Screenshot wird als Vorschau gezeigt. Text daraus bitte oben einfügen oder mit Gemini-Schlüssel auswerten lassen.</p>
   </section>
 
   <section class="card">
@@ -96,12 +96,12 @@
   </section>
 
   <details class="card">
-    <summary>⚙️ KI-Schlüssel (optional)</summary>
+    <summary>⚙️ Gemini-Schlüssel (optional)</summary>
     <div class="stack">
-      <p class="hint">Ohne Schlüssel erstellt Schreibassistent fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel (sk-…) antwortet die KI direkt in der App.</p>
+      <p class="hint">Ohne Schlüssel erstellt Schreibassistent fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem Gemini-API-Schlüssel (AIza…) antwortet Gemini direkt in der App.</p>
       <p class="hint" id="keyStatus">⚠️ Kein Schlüssel gespeichert</p>
       <div class="keyRow">
-        <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="new-password">
+        <input id="apiKey" type="password" placeholder="Gemini API-Schlüssel (AIza…)" autocomplete="new-password">
         <button type="button" id="toggleKeyBtn">👁 Anzeigen</button>
       </div>
       <div class="grid">
@@ -113,6 +113,6 @@
   </details>
   <button type="button" id="installBtn" class="accent" hidden>📲 Schreibassistent installieren</button>
 </main>
-<footer>Schreibassistent · Version v005</footer>
+<footer>Schreibassistent · Version v006 (Gemini)</footer>
 <script src="app.js"></script>
 </body></html>

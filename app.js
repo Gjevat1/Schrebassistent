@@ -22,11 +22,11 @@ const I18N = {
     copyOne: "📋 Diese Variante kopieren", copied: "✅ Kopiert",
     copyFail: "Kopieren nicht möglich – bitte Text manuell markieren.",
     pasteFail: "Einfügen bitte lange ins Feld drücken und „Einfügen“ wählen.",
-    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel gespeichert.",
-    keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
+    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "Gemini-Schlüssel gespeichert.",
+    keyCleared: "Gemini-Schlüssel entfernt.", keyStatusOn: "Gemini-Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
     showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
     promptCopied: "KI-Prompt kopiert.", variant: "Variante",
-    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key beginnt mit „sk-“."
+    invalidKey: "Ungültiger Gemini-Schlüssel. Ein Gemini-API-Key beginnt meist mit „AIza“."
   },
   at: {
     subtitle: "Sätze schreiben, ausbessern, übersetzen",
@@ -37,11 +37,11 @@ const I18N = {
     copyOne: "📋 Diese Variante kopieren", copied: "✅ Kopiert",
     copyFail: "Kopieren geht grad net – bitte Text händisch markieren.",
     pasteFail: "Zum Einfügen bitte lang ins Feld drucken und „Einfügen“ wählen.",
-    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel gespeichert.",
-    keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
+    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "Gemini-Schlüssel gespeichert.",
+    keyCleared: "Gemini-Schlüssel entfernt.", keyStatusOn: "Gemini-Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
     showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
     promptCopied: "KI-Prompt kopiert.", variant: "Variante",
-    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key fängt mit „sk-“ an."
+    invalidKey: "Ungültiger Gemini-Schlüssel. Ein Gemini-Key fangt meist mit „AIza“ an."
   },
   ka: {
     subtitle: "Sätz schreiben, ausbessern und übersetzen",
@@ -52,11 +52,11 @@ const I18N = {
     copyOne: "📋 Die Variante kopieren", copied: "✅ Kopiert",
     copyFail: "Kopieren geht nit – bitte den Text selber markieren.",
     pasteFail: "Zum Einfügen bitte lang ins Feld drucken und „Einfügen“ nehmen.",
-    noKeySaved: "Ka Schlüssel drin.", keySaved: "KI-Schlüssel is gespeichert.",
-    keyCleared: "KI-Schlüssel is weg.", keyStatusOn: "Schlüssel is gespeichert", keyStatusOff: "Ka Schlüssel gespeichert",
+    noKeySaved: "Ka Schlüssel drin.", keySaved: "Gemini-Schlüssel is gespeichert.",
+    keyCleared: "Gemini-Schlüssel is weg.", keyStatusOn: "Gemini-Schlüssel is gespeichert", keyStatusOff: "Ka Schlüssel gespeichert",
     showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
     promptCopied: "KI-Prompt kopiert.", variant: "Variante",
-    invalidKey: "Falscher OpenAI-Schlüssel. Der fangt mit „sk-“ an."
+    invalidKey: "Falscher Gemini-Schlüssel. Der fangt meist mit „AIza“ an."
   },
   sq: {
     subtitle: "Shkruaj, korrigjo dhe përkthe fjali",
@@ -67,11 +67,11 @@ const I18N = {
     copyOne: "📋 Kopjo këtë variant", copied: "✅ U kopjua",
     copyFail: "Kopjimi nuk është i mundur – zgjidhni tekstin manualisht.",
     pasteFail: "Për ngjitje mbani shtypur fushën dhe zgjidhni „Ngjit“.",
-    noKeySaved: "Nuk është futur asnjë çelës.", keySaved: "Çelësi AI u ruajt.",
-    keyCleared: "Çelësi AI u fshi.", keyStatusOn: "Çelësi është i ruajtur", keyStatusOff: "Asnjë çelës i ruajtur",
+    noKeySaved: "Nuk është futur asnjë çelës.", keySaved: "Çelësi Gemini u ruajt.",
+    keyCleared: "Çelësi Gemini u fshi.", keyStatusOn: "Çelësi Gemini është i ruajtur", keyStatusOff: "Asnjë çelës i ruajtur",
     showKey: "👁 Shfaq", hideKey: "🙈 Fshih",
     promptCopied: "Kërkesa AI u kopjua.", variant: "Varianti",
-    invalidKey: "Çelës i pavlefshëm i OpenAI. Një çelës OpenAI fillon me „sk-“."
+    invalidKey: "Çelës i pavlefshëm Gemini. Zakonisht fillon me „AIza“."
   },
   hr: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -82,11 +82,11 @@ const I18N = {
     copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
     copyFail: "Kopiranje nije uspjelo – označite tekst ručno.",
     pasteFail: "Za lijepljenje držite pritisnuto u polju i odaberite „Zalijepi“.",
-    noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je spremljen.",
-    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je spremljen", keyStatusOff: "Nema spremljenog ključa",
+    noKeySaved: "Ključ nije unesen.", keySaved: "Gemini ključ je spremljen.",
+    keyCleared: "Gemini ključ je uklonjen.", keyStatusOn: "Gemini ključ je spremljen", keyStatusOff: "Nema spremljenog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
     promptCopied: "AI upit je kopiran.", variant: "Varijanta",
-    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
+    invalidKey: "Neispravan Gemini ključ. Obično počinje sa „AIza“."
   },
   bs: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -97,11 +97,11 @@ const I18N = {
     copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
     copyFail: "Kopiranje nije uspjelo – označite tekst ručno.",
     pasteFail: "Za lijepljenje držite pritisnuto polje i odaberite „Zalijepi“.",
-    noKeySaved: "Ključ nije unesen.", keySaved: "AI ključ je sačuvan.",
-    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
+    noKeySaved: "Ključ nije unesen.", keySaved: "Gemini ključ je sačuvan.",
+    keyCleared: "Gemini ključ je uklonjen.", keyStatusOn: "Gemini ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
     promptCopied: "AI upit je kopiran.", variant: "Varijanta",
-    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
+    invalidKey: "Neispravan Gemini ključ. Obično počinje sa „AIza“."
   },
   sr: {
     subtitle: "Pisanje, ispravljanje i prevođenje rečenica",
@@ -112,11 +112,11 @@ const I18N = {
     copyOne: "📋 Kopiraj ovu varijantu", copied: "✅ Kopirano",
     copyFail: "Kopiranje nije uspelo – označite tekst ručno.",
     pasteFail: "Za lepljenje držite pritisnuto polje i izaberite „Nalepi“.",
-    noKeySaved: "Ključ nije unet.", keySaved: "AI ključ je sačuvan.",
-    keyCleared: "AI ključ je uklonjen.", keyStatusOn: "Ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
+    noKeySaved: "Ključ nije unet.", keySaved: "Gemini ključ je sačuvan.",
+    keyCleared: "Gemini ključ je uklonjen.", keyStatusOn: "Gemini ključ je sačuvan", keyStatusOff: "Nema sačuvanog ključa",
     showKey: "👁 Prikaži", hideKey: "🙈 Sakrij",
     promptCopied: "AI upit je kopiran.", variant: "Varijanta",
-    invalidKey: "Neispravan OpenAI ključ. Ključ mora počinjati sa „sk-“."
+    invalidKey: "Neispravan Gemini ključ. Obično počinje sa „AIza“."
   },
   en: {
     subtitle: "Write, correct and translate sentences",
@@ -127,11 +127,11 @@ const I18N = {
     copyOne: "📋 Copy this variant", copied: "✅ Copied",
     copyFail: "Could not copy – please select the text manually.",
     pasteFail: "Long-press the field and choose “Paste”.",
-    noKeySaved: "No key entered.", keySaved: "AI key saved.",
-    keyCleared: "AI key removed.", keyStatusOn: "Key saved", keyStatusOff: "No key saved",
+    noKeySaved: "No key entered.", keySaved: "Gemini key saved.",
+    keyCleared: "Gemini key removed.", keyStatusOn: "Gemini key saved", keyStatusOff: "No key saved",
     showKey: "👁 Show", hideKey: "🙈 Hide",
     promptCopied: "AI prompt copied.", variant: "Variant",
-    invalidKey: "Invalid OpenAI key. An OpenAI key starts with “sk-”."
+    invalidKey: "Invalid Gemini key. Usually starts with “AIza”."
   },
   tr: {
     subtitle: "Cümle yaz, düzelt ve çevir",
@@ -142,11 +142,11 @@ const I18N = {
     copyOne: "📋 Bu seçeneği kopyala", copied: "✅ Kopyalandı",
     copyFail: "Kopyalanamadı – metni elle seçin.",
     pasteFail: "Yapıştırmak için alana uzun basıp „Yapıştır“ı seçin.",
-    noKeySaved: "Anahtar girilmedi.", keySaved: "AI anahtarı kaydedildi.",
-    keyCleared: "AI anahtarı silindi.", keyStatusOn: "Anahtar kayıtlı", keyStatusOff: "Kayıtlı anahtar yok",
+    noKeySaved: "Anahtar girilmedi.", keySaved: "Gemini anahtarı kaydedildi.",
+    keyCleared: "Gemini anahtarı silindi.", keyStatusOn: "Gemini anahtarı kayıtlı", keyStatusOff: "Kayıtlı anahtar yok",
     showKey: "👁 Göster", hideKey: "🙈 Gizle",
     promptCopied: "AI komutu kopyalandı.", variant: "Seçenek",
-    invalidKey: "Geçersiz OpenAI anahtarı. Anahtar “sk-” ile başlamalıdır."
+    invalidKey: "Geçersiz Gemini anahtarı. Genellikle “AIza” ile başlar."
   },
   it: {
     subtitle: "Scrivi, correggi e traduci frasi",
@@ -157,11 +157,11 @@ const I18N = {
     copyOne: "📋 Copia questa variante", copied: "✅ Copiato",
     copyFail: "Impossibile copiare – seleziona il testo manualmente.",
     pasteFail: "Tieni premuto il campo e scegli “Incolla”.",
-    noKeySaved: "Nessuna chiave inserita.", keySaved: "Chiave AI salvata.",
-    keyCleared: "Chiave AI rimossa.", keyStatusOn: "Chiave salvata", keyStatusOff: "Nessuna chiave salvata",
+    noKeySaved: "Nessuna chiave inserita.", keySaved: "Chiave Gemini salvata.",
+    keyCleared: "Chiave Gemini rimossa.", keyStatusOn: "Chiave Gemini salvata", keyStatusOff: "Nessuna chiave salvata",
     showKey: "👁 Mostra", hideKey: "🙈 Nascondi",
     promptCopied: "Prompt AI copiato.", variant: "Variante",
-    invalidKey: "Chiave OpenAI non valida. Una chiave OpenAI inizia con “sk-”."
+    invalidKey: "Chiave Gemini non valida. Di solito inizia con “AIza”."
   }
 };
 
@@ -176,6 +176,10 @@ function currentLang() {
 }
 function t() {
   return I18N[currentLang()];
+}
+
+function getSavedKey() {
+  return (localStorage.getItem("schreibassistent-gemini-key") || localStorage.getItem("schreibassistent-key") || "").trim();
 }
 
 function snapshotInputs() {
@@ -202,15 +206,15 @@ function setKinds() {
 
 function updateKeyUI() {
   const tr = t();
-  const saved = localStorage.getItem("schreibassistent-key") || "";
+  const saved = getSavedKey();
   if ($("apiKey") && document.activeElement !== $("apiKey")) {
     $("apiKey").value = saved;
   }
   if ($("keyStatus")) {
     if (!saved) {
       $("keyStatus").textContent = `⚠️ ${tr.keyStatusOff}`;
-    } else if (!saved.startsWith("sk-")) {
-      $("keyStatus").textContent = `❌ ${tr.invalidKey}`;
+    } else if (!saved.startsWith("AIza")) {
+      $("keyStatus").textContent = `⚠️ ${tr.keyStatusOn} (${tr.invalidKey})`;
     } else {
       $("keyStatus").textContent = `✅ ${tr.keyStatusOn}`;
     }
@@ -314,10 +318,14 @@ function buildPrompt(task) {
   ].filter(Boolean).join("\n");
 }
 
-function fileToDataUrl(file) {
+function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
+    reader.onload = () => {
+      const res = String(reader.result || "");
+      const idx = res.indexOf(",");
+      resolve(idx >= 0 ? res.slice(idx + 1) : res);
+    };
     reader.onerror = () => reject(new Error("Bild konnte nicht gelesen werden."));
     reader.readAsDataURL(file);
   });
@@ -339,41 +347,43 @@ function setBusy(busy) {
 }
 
 async function askAI(task, signal) {
-  const key = (localStorage.getItem("schreibassistent-key") || "").trim();
+  const key = getSavedKey();
   if (!key) return null;
-  if (!key.startsWith("sk-")) {
-    throw new Error(t().invalidKey);
-  }
 
-  const userContent = [{ type: "text", text: buildPrompt(task) }];
+  const parts = [{ text: buildPrompt(task) }];
   const shotFile = $("shot").files?.[0];
   if (shotFile && shotFile.size <= 4 * 1024 * 1024) {
-    const dataUrl = await fileToDataUrl(shotFile);
-    userContent.push({ type: "image_url", image_url: { url: dataUrl } });
+    const base64Data = await fileToBase64(shotFile);
+    parts.push({
+      inline_data: {
+        mime_type: shotFile.type || "image/jpeg",
+        data: base64Data
+      }
+    });
   }
 
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(endpoint, {
     method: "POST",
     signal,
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + key
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
-      messages: [{ role: "user", content: userContent }],
-      temperature: 0.7
+      contents: [{ role: "user", parts }],
+      generationConfig: { temperature: 0.7 }
     })
   });
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    throw new Error(`KI-Anfrage fehlgeschlagen (${res.status})${errText ? ": " + errText.slice(0, 140) : ""}`);
+    throw new Error(`Gemini-Anfrage fehlgeschlagen (${res.status})${errText ? ": " + errText.slice(0, 140) : ""}`);
   }
 
   const data = await res.json();
-  const content = data?.choices?.[0]?.message?.content;
-  if (!content) throw new Error("Leere KI-Antwort erhalten.");
+  const content = data?.candidates?.[0]?.content?.parts
+    ?.map((p) => p.text || "")
+    .join("\n")
+    .trim();
+  if (!content) throw new Error("Leere Gemini-Antwort erhalten.");
   return parseVariants(content);
 }
 
@@ -493,12 +503,12 @@ $("rewriteBtn").onclick = () =>
 $("translateBtn").onclick = async () => {
   const targetLang = $("lang").value;
   const task = `Übersetze den Text vollständig nach ${targetLang}. 3 Varianten: normal, höflich, kurz.`;
-  const key = (localStorage.getItem("schreibassistent-key") || "").trim();
+  const key = getSavedKey();
   if (key) return run(task, () => []);
   const p = buildPrompt(task);
   await copyText(p);
   renderVariants([
-    `Für die Übersetzung nach ${targetLang} wurde der fertige KI-Prompt kopiert. Füge ihn in ChatGPT oder Claude ein. Mit eigenem KI-Schlüssel übersetzt Schreibassistent direkt hier.`
+    `Für die Übersetzung nach ${targetLang} wurde der fertige KI-Prompt kopiert. Füge ihn in Gemini ein. Mit eigenem Gemini-Schlüssel übersetzt Schreibassistent direkt hier.`
   ]);
 };
 
@@ -519,16 +529,15 @@ $("saveKeyBtn").onclick = () => {
     alert(t().noKeySaved);
     return;
   }
-  if (!k.startsWith("sk-")) {
-    alert(t().invalidKey);
-  }
-  localStorage.setItem("schreibassistent-key", k);
+  localStorage.setItem("schreibassistent-gemini-key", k);
+  localStorage.removeItem("schreibassistent-key");
   $("apiKey").type = "password";
   updateKeyUI();
   alert(t().keySaved);
 };
 
 $("deleteKeyBtn").onclick = () => {
+  localStorage.removeItem("schreibassistent-gemini-key");
   localStorage.removeItem("schreibassistent-key");
   $("apiKey").value = "";
   $("apiKey").type = "password";
