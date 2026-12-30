@@ -13,6 +13,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:44px;background-ima
 textarea{resize:vertical;line-height:1.45}
 button,.filebtn{padding:12px 14px;border:1px solid #4b5563;background:#374151;color:#fff;font-weight:750;cursor:pointer;text-align:center}
 button:active{transform:scale(.99)}
+button:disabled{opacity:.55;cursor:not-allowed}
 .primary{background:#7c3aed;border-color:#7c3aed}.accent{background:#ea580c;border-color:#ea580c}
 .card{background:#1f2937;border:1px solid #374151;border-radius:16px;padding:16px;display:grid;gap:10px}
 .card h2{margin:0;font-size:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
