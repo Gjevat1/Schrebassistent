@@ -10,4 +10,4 @@ self.addEventListener("fetch",e=>{
   const net=fetch(e.request).then(r=>{if(r.ok)cache.put(e.request,r.clone());return r}).catch(()=>hit||Response.error());
   return hit||net;
  })));
-});
+})
