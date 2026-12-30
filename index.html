@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meine neue App</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.svg" alt="" width="40" height="40">
+    <div><h1>Meine neue App</h1><p>Startversion – bereit zum Weiterbauen</p></div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Willkommen</h2>
+      <p>Diese App ist als installierbare Web-App vorbereitet und funktioniert auch offline.</p>
+      <button id="installBtn" type="button" hidden>📲 App installieren</button>
+    </section>
+    <section class="card">
+      <h2>Beispiel-Eingabe</h2>
+      <label for="nameInput">Name oder Aufgabe</label>
+      <input id="nameInput" type="text" placeholder="Hier eingeben …" autocomplete="off">
+      <label for="categorySelect">Kategorie</label>
+      <select id="categorySelect">
+        <option>Allgemein</option><option>Arbeit</option><option>Privat</option><option>Sonstiges</option>
+      </select>
+      <button id="saveBtn" type="button">Speichern</button>
+      <p id="result" aria-live="polite"></p>
+      <ul id="itemList"></ul>
+    </section>
+    <section class="card">
+      <h2>Worker-Test</h2>
+      <p>Der Worker rechnet im Hintergrund, ohne die App zu blockieren.</p>
+      <button id="workerBtn" type="button">Rechnung starten</button>
+      <p id="workerResult" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><small>Meine neue App · Version 1</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
