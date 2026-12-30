@@ -1,39 +1,85 @@
-<div id="pwbox" hidden>
-  <label>Admin-Passwort
-    <input id="pw" type="password" autocomplete="off">
-  </label>
-  <label id="pw2box">Passwort wiederholen
-    <input id="pw2" type="password" autocomplete="off">
-  </label>
-  <small id="pwhint"></small>
-  <div class="row">
-    <button id="pwok" type="button">✓ OK</button>
-    <button id="pwcancel" type="button">✕ Abbrechen</button>
-  </div>
-  <div class="row" id="pwresetrow" hidden>
-    <button id="pwreset" type="button" style="color:#b91c1c;border-color:#b91c1c">🗑️ Passwort zurücksetzen</button>
-  </div>
-</div>
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Satzhilfe</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <img src="logo.svg" alt="" width="44" height="44">
+  <div class="grow"><h1>Satzhilfe</h1><p id="subtitle">Sätze schreiben, korrigieren, übersetzen</p></div>
+  <select id="ui" aria-label="App-Sprache" title="App-Sprache">
+    <option value="de">DE</option><option value="hr">HR</option><option value="en">EN</option>
+  </select>
+</header>
+<main>
+  <label id="occLabel" for="occ">Bereich</label>
+  <select id="occ" class="big">
+    <option>Privat</option><option>Beruflich</option><option>Soziale Medien</option>
+  </select>
+  <label id="kindLabel" for="kind">Art</label>
+  <select id="kind"></select>
 
-<div id="adminbox" hidden>
-  <label>Gemini-API-Schlüssel
-    <input id="key" type="text" autocomplete="off" placeholder="AIza…">
-  </label>
-  <label>Worker-Proxy (optional)
-    <input id="workerUrl" type="url" placeholder="https://DEIN-WORKER.workers.dev/api/generate">
-  </label>
-  <label>KI-Modell
-    <input id="model" type="text" placeholder="gemini-flash-lite-latest">
-  </label>
-  <div class="row">
-    <button id="keysave" type="button" class="big wide" style="min-height:48px">
-      <span class="ico">💾</span><span class="lbl">Schlüssel speichern</span>
-    </button>
-  </div>
-  <small style="display:block;margin-top:6px;color:var(--muted);font-size:12px">
-    Schlüssel von <b>Google AI Studio</b> (Gemini), nicht OpenAI.
-  </small>
-  <div class="row" style="margin-top:10px">
-    <button id="pwchange" type="button">🔒 Passwort ändern</button>
-  </div>
-</div>
+  <section class="card">
+    <div class="row"><h2 id="receivedTitle">Nachricht / Beitrag</h2>
+      <div class="tools">
+        <button id="pasteBtn" title="Einfügen">📋</button>
+        <button id="undoBtn" title="Rückgängig">↩️</button>
+        <button id="clearBtn" title="Leeren">🗑️</button>
+      </div></div>
+    <textarea id="received" rows="5" placeholder="Nachricht oder Beitrag hier einfügen …"></textarea>
+    <label class="filebtn">📷 Screenshot-Beispiel einfügen
+      <input id="shot" type="file" accept="image/*" hidden>
+    </label>
+    <img id="shotPreview" alt="Screenshot-Vorschau" hidden>
+    <p class="hint" id="shotHint">Screenshot wird als Vorschau gezeigt. Text daraus bitte oben einfügen oder mit KI-Schlüssel auswerten lassen.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="mineTitle">Meine Meinung (Stichworte)</h2>
+    <textarea id="mine" rows="3" placeholder="z. B. danke, keine Zeit, morgen geht es"></textarea>
+    <label id="toneLabel" for="tone">Ton</label>
+    <select id="tone"><option>Freundlich</option><option>Direkt</option><option>Humorvoll</option><option>Formell</option><option>Bestimmt</option></select>
+    <button id="answersBtn" class="primary">💬 Antworten (3 Varianten)</button>
+    <button id="autoans" class="accent">🤖 KI antwortet selbst (3 Varianten)</button>
+  </section>
+
+  <section class="card">
+    <h2 id="editTitle">Text bearbeiten</h2>
+    <textarea id="edit" rows="5" placeholder="Text zum Korrigieren, Umschreiben oder Übersetzen …"></textarea>
+    <div class="grid">
+      <button id="correctBtn">✏️ Korrigieren</button>
+      <button id="rewriteBtn">✨ Umschreiben</button>
+    </div>
+    <label id="langLabel" for="lang">Übersetzen nach</label>
+    <select id="lang">
+      <option>Deutsch</option><option>Kroatisch</option><option>Englisch</option><option>Albanisch</option>
+      <option>Bosnisch</option><option>Serbisch</option><option>Türkisch</option><option>Italienisch</option>
+      <option>Spanisch</option><option>Französisch</option><option>Polnisch</option><option>Rumänisch</option>
+      <option>Ungarisch</option><option>Slowenisch</option><option>Tschechisch</option><option>Ukrainisch</option>
+      <option>Russisch</option><option>Arabisch</option>
+    </select>
+    <button id="translateBtn">🌐 Übersetzen</button>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 id="resultTitle">Ergebnis</h2><button id="copyAllBtn">📋 Kopieren</button></div>
+    <div id="results"><p class="hint">Hier erscheinen deine 3 Varianten.</p></div>
+  </section>
+
+  <details class="card">
+    <summary>⚙️ KI-Schlüssel (optional)</summary>
+    <p class="hint">Ohne Schlüssel erstellt Satzhilfe fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel antwortet die KI direkt in der App. Der Schlüssel bleibt nur auf diesem Gerät.</p>
+    <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="off">
+    <button id="saveKeyBtn">Schlüssel speichern</button>
+    <button id="promptBtn">KI-Prompt kopieren</button>
+  </details>
+  <button id="installBtn" class="accent" hidden>📲 Satzhilfe installieren</button>
+</main>
+<footer>Satzhilfe · Version 1</footer>
+<script src="app.js"></script>
+</body></html>

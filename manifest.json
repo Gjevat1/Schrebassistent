@@ -1,6 +1,6 @@
 {
-  "name": "Schreibassistent",
-  "short_name": "Schreibassistent",
+  "name": "Satzhilfe",
+  "short_name": "Satzhilfe",
   "lang": "de",
   "id": "./",
   "start_url": "./index.html",
