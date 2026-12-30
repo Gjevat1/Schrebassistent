@@ -1,8 +1,8 @@
-# Schreibassistent (v004)
+# Schreibassistent (v005)
 
 App zum Schreiben, Korrigieren, Umschreiben und Übersetzen von Sätzen.
 
-## Änderungen in v004
-- **API-Key-Prüfung:** Erkennt ungültige Keys (die nicht mit `sk-` beginnen) sofort und zeigt eine klare Meldung.
-- **Handy-Breite fixiert:** Kein seitliches Überlaufen / Zoom-Ausreißer mehr (`overflow-x: clip`, `minmax(0, 1fr)`).
-- **Admin-Passwort:** Der Bereich **KI-Schlüssel (Admin)** ist per SHA-256-Passwort geschützt und kann über **Sperren** wieder verriegelt werden.
+## Änderungen in v005
+- **Direkter Passwort-Schalter ohne Sperre:** Die blockierende Admin-Passwort-Hürde wurde entfernt. Der gespeicherte API-Schlüssel steht jetzt direkt im Passwortfeld und lässt sich jederzeit über **👁 Anzeigen / 🙈 Verbergen** ein- und ausblenden.
+- **Deutsch, Österreichisch & Leicht Kärntnerisch:** Sowohl oben bei der **App-Sprache** (`DE`, `AT`, `Kärntn.`) als auch unten bei den **Übersetzungssprachen** (`Deutsch`, `Österreichisches Deutsch`, `Leicht Kärntnerisch`) eingebaut.
+- **Service Worker:** Aktualisiert auf `schreibassistent-v005`.

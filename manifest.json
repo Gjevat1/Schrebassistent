@@ -1,7 +1,7 @@
 {
   "name": "Schreibassistent",
   "short_name": "Schreibassistent",
-  "lang": "de",
+  "lang": "de-AT",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",

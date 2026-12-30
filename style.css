@@ -13,7 +13,7 @@ select,input,textarea,button,.filebtn{width:100%;max-width:100%;min-height:48px;
 select.big{min-height:58px;font-size:19px;font-weight:800;border:2px solid #7c3aed}
 select,input,textarea{padding:12px;border:1px solid #4b5563;background:#030712;color:#f9fafb;min-width:0}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f9fafb' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
-#ui{width:78px;flex:0 0 78px;padding:10px 28px 10px 10px}
+#ui{width:96px;flex:0 0 96px;padding:10px 28px 10px 10px}
 textarea{resize:vertical;line-height:1.45}
 button,.filebtn{padding:12px 14px;border:1px solid #4b5563;background:#374151;color:#fff;font-weight:750;cursor:pointer;text-align:center}
 button:active{transform:scale(.99)}

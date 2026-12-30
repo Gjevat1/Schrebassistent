@@ -26,7 +26,37 @@ const I18N = {
     keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
     showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
     promptCopied: "KI-Prompt kopiert.", variant: "Variante",
-    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key beginnt mit „sk-“. (Erkannter Schlüssel beginnt nicht mit sk-.)"
+    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key beginnt mit „sk-“."
+  },
+  at: {
+    subtitle: "Sätze schreiben, ausbessern, übersetzen",
+    occ: "Bereich", kind: "Art", received: "Nachricht / Beitrag",
+    mine: "Meine Meinung (Stichwörter)", tone: "Ton", edit: "Text bearbeiten",
+    lang: "Übersetzen auf", result: "Ergebnis",
+    wait: "Bitte kurz warten …", empty: "Da erscheinen deine 3 Varianten.",
+    copyOne: "📋 Diese Variante kopieren", copied: "✅ Kopiert",
+    copyFail: "Kopieren geht grad net – bitte Text händisch markieren.",
+    pasteFail: "Zum Einfügen bitte lang ins Feld drucken und „Einfügen“ wählen.",
+    noKeySaved: "Kein Schlüssel eingegeben.", keySaved: "KI-Schlüssel gespeichert.",
+    keyCleared: "KI-Schlüssel entfernt.", keyStatusOn: "Schlüssel gespeichert", keyStatusOff: "Kein Schlüssel gespeichert",
+    showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
+    promptCopied: "KI-Prompt kopiert.", variant: "Variante",
+    invalidKey: "Ungültiger OpenAI-Schlüssel. Ein OpenAI-Key fängt mit „sk-“ an."
+  },
+  ka: {
+    subtitle: "Sätz schreiben, ausbessern und übersetzen",
+    occ: "Bereich", kind: "Art", received: "Nachricht / Beitrag",
+    mine: "Meine Meinung (Stichwörter)", tone: "Ton", edit: "Text bearbeiten",
+    lang: "Übersetzen auf", result: "Ergebnis",
+    wait: "Bitte kurz warten …", empty: "Do erscheinen deine 3 Varianten.",
+    copyOne: "📋 Die Variante kopieren", copied: "✅ Kopiert",
+    copyFail: "Kopieren geht nit – bitte den Text selber markieren.",
+    pasteFail: "Zum Einfügen bitte lang ins Feld drucken und „Einfügen“ nehmen.",
+    noKeySaved: "Ka Schlüssel drin.", keySaved: "KI-Schlüssel is gespeichert.",
+    keyCleared: "KI-Schlüssel is weg.", keyStatusOn: "Schlüssel is gespeichert", keyStatusOff: "Ka Schlüssel gespeichert",
+    showKey: "👁 Anzeigen", hideKey: "🙈 Verbergen",
+    promptCopied: "KI-Prompt kopiert.", variant: "Variante",
+    invalidKey: "Falscher OpenAI-Schlüssel. Der fangt mit „sk-“ an."
   },
   sq: {
     subtitle: "Shkruaj, korrigjo dhe përkthe fjali",
@@ -140,28 +170,12 @@ let activeController = null;
 let lastVariants = [];
 let objectUrl = null;
 let installPrompt = null;
-let adminUnlocked = false;
 
 function currentLang() {
   return I18N[$("ui").value] ? $("ui").value : "de";
 }
 function t() {
   return I18N[currentLang()];
-}
-
-async function sha256(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function updateAdminUI() {
-  const hasPass = !!localStorage.getItem("schreibassistent-admin-hash");
-  $("adminLockBox").hidden = adminUnlocked;
-  $("adminPanel").hidden = !adminUnlocked;
-  $("adminHint").textContent = hasPass
-    ? "🔒 Bereich ist geschützt. Bitte Admin-Passwort eingeben."
-    : "🔐 Erstmalig Admin-Passwort festlegen, um den KI-Schlüssel zu schützen.";
-  $("adminUnlockBtn").textContent = hasPass ? "🔓 Entsperren" : "💾 Admin-Passwort setzen & öffnen";
 }
 
 function snapshotInputs() {
@@ -217,10 +231,9 @@ function applyUiLang() {
   $("editTitle").textContent = tr.edit;
   $("langLabel").textContent = tr.lang;
   $("resultTitle").textContent = tr.result;
-  document.documentElement.lang = currentLang();
+  document.documentElement.lang = currentLang() === "at" || currentLang() === "ka" ? "de-AT" : currentLang();
   localStorage.setItem("schreibassistent-ui", currentLang());
   updateKeyUI();
-  updateAdminUI();
   if (lastVariants.length) renderVariants(lastVariants);
   else $("results").innerHTML = `<p class="hint">${tr.empty}</p>`;
 }
@@ -280,17 +293,25 @@ function renderVariants(list) {
   });
 }
 
+function styleHint() {
+  const ui = currentLang();
+  if (ui === "at") return "Sprachstil: Natürliches österreichisches Deutsch (z. B. Jause, passt schon, ausgehen, bitte/danke).";
+  if (ui === "ka") return "Sprachstil: Freundliches Deutsch mit leichtem Kärntner Einschlag (locker, herzlich, gut verständlich, nicht übertrieben).";
+  return "";
+}
+
 function buildPrompt(task) {
   const occ = $("occ").value;
   return [
     `Du bist Schreibassistent. Bereich: ${occ}. Art: ${$("kind").value}. Regel: ${OCC[occ] || ""}`,
+    styleHint(),
     `Ton: ${$("tone").value}.`,
     `Nachricht/Beitrag:\n${$("received").value.trim() || "-"}`,
     `Meine Meinung/Stichworte:\n${$("mine").value.trim() || "-"}`,
     `Text:\n${$("edit").value.trim() || "-"}`,
     `Aufgabe: ${task}`,
     "Gib genau 3 Varianten aus, getrennt durch eine eigene Zeile mit ---. Keine Einleitung oder Erklärung."
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
 function fileToDataUrl(file) {
@@ -372,6 +393,12 @@ function localAnswers(auto = false) {
   if ($("occ").value === "Soziale Medien") {
     return [base, `Danke für deinen Beitrag! ${base}`, `${base} Wie siehst du das?`];
   }
+  if (currentLang() === "ka") {
+    return [base, `Servus, danke für deine Nachricht. ${base}`, `${base} Gib ma kurz Bescheid, ob des so passt.`];
+  }
+  if (currentLang() === "at") {
+    return [base, `Hallo, danke für deine Nachricht. ${base}`, `${base} Sag ma bitte kurz, ob das für dich passt.`];
+  }
   return [base, `Hallo, danke für deine Nachricht. ${base}`, `${base} Sag mir bitte kurz, ob das für dich passt.`];
 }
 
@@ -406,7 +433,6 @@ const savedUi = localStorage.getItem("schreibassistent-ui");
 if (savedUi && I18N[savedUi]) $("ui").value = savedUi;
 applyUiLang();
 updateKeyUI();
-updateAdminUI();
 
 $("clearBtn").onclick = () => {
   snapshotInputs();
@@ -479,39 +505,6 @@ $("translateBtn").onclick = async () => {
 $("copyAllBtn").onclick = () => {
   const texts = lastVariants.slice(0, 3).join("\n\n---\n\n");
   if (texts) copyText(texts, $("copyAllBtn"));
-};
-
-$("adminUnlockBtn").onclick = async () => {
-  const pw = $("adminPass").value;
-  if (!pw || pw.length < 4) {
-    alert("Bitte ein Admin-Passwort mit mindestens 4 Zeichen eingeben.");
-    return;
-  }
-  const h = await sha256(pw);
-  const stored = localStorage.getItem("schreibassistent-admin-hash");
-  if (!stored) {
-    localStorage.setItem("schreibassistent-admin-hash", h);
-    adminUnlocked = true;
-    $("adminPass").value = "";
-    updateAdminUI();
-    updateKeyUI();
-    alert("Admin-Passwort wurde gesetzt.");
-    return;
-  }
-  if (h === stored) {
-    adminUnlocked = true;
-    $("adminPass").value = "";
-    updateAdminUI();
-    updateKeyUI();
-  } else {
-    alert("Falsches Admin-Passwort.");
-  }
-};
-
-$("adminLockBtn").onclick = () => {
-  adminUnlocked = false;
-  $("apiKey").type = "password";
-  updateAdminUI();
 };
 
 $("toggleKeyBtn").onclick = () => {
