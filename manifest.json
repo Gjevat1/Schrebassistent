@@ -1,13 +1,13 @@
 {
-  "name": "Meine neue App",
-  "short_name": "Neue App",
+  "name": "Satzhilfe",
+  "short_name": "Satzhilfe",
   "lang": "de",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "background_color": "#111827",
+  "theme_color": "#7c3aed",
   "icons": [
     {
       "src": "icon-192.png",

@@ -1,49 +1,85 @@
 <!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Meine neue App</title>
-  <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <img src="logo.svg" alt="" width="40" height="40">
-    <div><h1>Meine neue App</h1><p>Startversion – bereit zum Weiterbauen</p></div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>Willkommen</h2>
-      <p>Diese App ist als installierbare Web-App vorbereitet und funktioniert auch offline.</p>
-      <button id="installBtn" type="button" hidden>📲 App installieren</button>
-    </section>
-    <section class="card">
-      <h2>Beispiel-Eingabe</h2>
-      <label for="nameInput">Name oder Aufgabe</label>
-      <input id="nameInput" type="text" placeholder="Hier eingeben …" autocomplete="off">
-      <label for="categorySelect">Kategorie</label>
-      <select id="categorySelect">
-        <option>Allgemein</option><option>Arbeit</option><option>Privat</option><option>Sonstiges</option>
-      </select>
-      <button id="saveBtn" type="button">Speichern</button>
-      <p id="result" aria-live="polite"></p>
-      <ul id="itemList"></ul>
-    </section>
-    <section class="card">
-      <h2>Worker-Test</h2>
-      <p>Der Worker rechnet im Hintergrund, ohne die App zu blockieren.</p>
-      <button id="workerBtn" type="button">Rechnung starten</button>
-      <p id="workerResult" aria-live="polite"></p>
-    </section>
-  </main>
-  <footer><small>Meine neue App · Version 1</small></footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Satzhilfe</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <img src="logo.svg" alt="" width="44" height="44">
+  <div class="grow"><h1>Satzhilfe</h1><p id="subtitle">Sätze schreiben, korrigieren, übersetzen</p></div>
+  <select id="ui" aria-label="App-Sprache" title="App-Sprache">
+    <option value="de">DE</option><option value="hr">HR</option><option value="en">EN</option>
+  </select>
+</header>
+<main>
+  <label id="occLabel" for="occ">Bereich</label>
+  <select id="occ" class="big">
+    <option>Privat</option><option>Beruflich</option><option>Soziale Medien</option>
+  </select>
+  <label id="kindLabel" for="kind">Art</label>
+  <select id="kind"></select>
+
+  <section class="card">
+    <div class="row"><h2 id="receivedTitle">Nachricht / Beitrag</h2>
+      <div class="tools">
+        <button id="pasteBtn" title="Einfügen">📋</button>
+        <button id="undoBtn" title="Rückgängig">↩️</button>
+        <button id="clearBtn" title="Leeren">🗑️</button>
+      </div></div>
+    <textarea id="received" rows="5" placeholder="Nachricht oder Beitrag hier einfügen …"></textarea>
+    <label class="filebtn">📷 Screenshot-Beispiel einfügen
+      <input id="shot" type="file" accept="image/*" hidden>
+    </label>
+    <img id="shotPreview" alt="Screenshot-Vorschau" hidden>
+    <p class="hint" id="shotHint">Screenshot wird als Vorschau gezeigt. Text daraus bitte oben einfügen oder mit KI-Schlüssel auswerten lassen.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="mineTitle">Meine Meinung (Stichworte)</h2>
+    <textarea id="mine" rows="3" placeholder="z. B. danke, keine Zeit, morgen geht es"></textarea>
+    <label id="toneLabel" for="tone">Ton</label>
+    <select id="tone"><option>Freundlich</option><option>Direkt</option><option>Humorvoll</option><option>Formell</option><option>Bestimmt</option></select>
+    <button id="answersBtn" class="primary">💬 Antworten (3 Varianten)</button>
+    <button id="autoans" class="accent">🤖 KI antwortet selbst (3 Varianten)</button>
+  </section>
+
+  <section class="card">
+    <h2 id="editTitle">Text bearbeiten</h2>
+    <textarea id="edit" rows="5" placeholder="Text zum Korrigieren, Umschreiben oder Übersetzen …"></textarea>
+    <div class="grid">
+      <button id="correctBtn">✏️ Korrigieren</button>
+      <button id="rewriteBtn">✨ Umschreiben</button>
+    </div>
+    <label id="langLabel" for="lang">Übersetzen nach</label>
+    <select id="lang">
+      <option>Deutsch</option><option>Kroatisch</option><option>Englisch</option><option>Albanisch</option>
+      <option>Bosnisch</option><option>Serbisch</option><option>Türkisch</option><option>Italienisch</option>
+      <option>Spanisch</option><option>Französisch</option><option>Polnisch</option><option>Rumänisch</option>
+      <option>Ungarisch</option><option>Slowenisch</option><option>Tschechisch</option><option>Ukrainisch</option>
+      <option>Russisch</option><option>Arabisch</option>
+    </select>
+    <button id="translateBtn">🌐 Übersetzen</button>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 id="resultTitle">Ergebnis</h2><button id="copyAllBtn">📋 Kopieren</button></div>
+    <div id="results"><p class="hint">Hier erscheinen deine 3 Varianten.</p></div>
+  </section>
+
+  <details class="card">
+    <summary>⚙️ KI-Schlüssel (optional)</summary>
+    <p class="hint">Ohne Schlüssel erstellt Satzhilfe fertige Varianten auf dem Handy und einen KI-Prompt zum Kopieren. Mit eigenem OpenAI-Schlüssel antwortet die KI direkt in der App. Der Schlüssel bleibt nur auf diesem Gerät.</p>
+    <input id="apiKey" type="password" placeholder="OpenAI API-Schlüssel (sk-…)" autocomplete="off">
+    <button id="saveKeyBtn">Schlüssel speichern</button>
+    <button id="promptBtn">KI-Prompt kopieren</button>
+  </details>
+  <button id="installBtn" class="accent" hidden>📲 Satzhilfe installieren</button>
+</main>
+<footer>Satzhilfe · Version 1</footer>
+<script src="app.js"></script>
+</body></html>

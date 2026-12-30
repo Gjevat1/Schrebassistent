@@ -1,6 +1,1 @@
-self.onmessage = event => {
-  const limit = Number(event.data?.limit || 100000);
-  let sum = 0;
-  for (let i = 1; i <= limit; i++) sum += i;
-  self.postMessage(sum.toLocaleString("de-AT"));
-};
+self.onmessage=e=>{const text=String(e.data?.text||"");self.postMessage({words:text.trim()?text.trim().split(/\s+/).length:0,chars:text.length})};
